@@ -10,6 +10,9 @@ public class PlayerCanvas : NetworkBehaviour
     public bool IsSetting_Panel;
     public GameObject Inventory_Panel;
 
+    public GameObject PanelOpened;
+    public bool BlockOpenPanel;
+
     public Player player;
     public override void OnStartClient()
     {
@@ -18,6 +21,7 @@ public class PlayerCanvas : NetworkBehaviour
             this.CanvasPlayer.SetActive(true);
             this.Setting_Panel.SetActive(false);
             this.Inventory_Panel.SetActive(false);
+            Cursor.lockState = CursorLockMode.Locked;
         }
         else
         {
@@ -37,22 +41,35 @@ public class PlayerCanvas : NetworkBehaviour
     }
     private void _Setting()
     {
-        if (this.Setting_Panel.activeSelf)
+        if (!this.Setting_Panel.activeSelf && !this.BlockOpenPanel)
         {
-            this.Setting_Panel.SetActive(false);
-            this.IsSetting_Panel = false;
+            this._OpenPanel(this.Setting_Panel);
+            this.IsSetting_Panel = true;
         }
         else
         {
-            this.Setting_Panel.SetActive(true);
-            this.IsSetting_Panel = true;
+            this.IsSetting_Panel = false;
+            this._ClosePanel();
         }    
     }
     private void _Inventory()
     {
-        if (this.Inventory_Panel.activeSelf)
-            this.Inventory_Panel.SetActive(false);
+        if (!this.Inventory_Panel.activeSelf && !this.BlockOpenPanel)
+            _OpenPanel(this.Inventory_Panel);
         else
-            this.Inventory_Panel.SetActive(true);
+            this._ClosePanel();
+    }
+    private void _OpenPanel(GameObject PanelOpen)
+    {
+        Cursor.lockState = CursorLockMode.None;
+        this.PanelOpened = PanelOpen;
+        PanelOpen.SetActive(true);
+        this.BlockOpenPanel = true;
+    }
+    private void _ClosePanel()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        this.PanelOpened.SetActive(false);
+        this.BlockOpenPanel = false;
     }
 }
