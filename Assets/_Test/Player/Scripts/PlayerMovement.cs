@@ -6,6 +6,7 @@ public class PlayerMovement : NetworkBehaviour
 {
     public float MoveSpeed = 5f;
 
+    public Rigidbody rig;
     private void Update()
     {
         // Only run this code on the object the local client owns.
@@ -20,6 +21,7 @@ public class PlayerMovement : NetworkBehaviour
         if (moveDirection.magnitude > 1f)
             moveDirection.Normalize();
 
-        transform.position += MoveSpeed * Time.deltaTime * moveDirection;
+        //transform.position += MoveSpeed * Time.deltaTime * moveDirection;
+        this.rig.AddForce(new Vector3(MoveSpeed, 0, 0), ForceMode.Force);
     }
 }

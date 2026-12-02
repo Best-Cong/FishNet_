@@ -24,23 +24,33 @@ public class ConnectionHandler : MonoBehaviour
 //    }
 //    private void OnClientConnectionState(ClientConnectionStateArgs args)
 //    {
-//        if(args.ConnectionState == LocalConnectionState.Stopping)
+//        if (args.ConnectionState == LocalConnectionState.Stopping)
 //        {
 //            UnityEditor.EditorApplication.isPlaying = false;
 //        }
 //    }
 //#endif
 
+
     private void Start()
     {
-        if (connectionType == ConnectionType.Host)
-        {
-            InstanceFinder.ServerManager.StartConnection();
-            InstanceFinder.ClientManager.StartConnection();
-        }
-        else
-        {
-            InstanceFinder.ClientManager.StartConnection();
-        }
+#if UNITY_EDITOR
+        InstanceFinder.ServerManager.StartConnection();
+        InstanceFinder.ClientManager.StartConnection();
+#else
+        InstanceFinder.ClientManager.StartConnection();
+#endif
     }
+    //private void Start()
+    //{
+    //    if (connectionType == ConnectionType.Host)
+    //    {
+    //        InstanceFinder.ServerManager.StartConnection();
+    //        InstanceFinder.ClientManager.StartConnection();
+    //    }
+    //    else
+    //    {
+    //        InstanceFinder.ClientManager.StartConnection();
+    //    }
+    //}
 }

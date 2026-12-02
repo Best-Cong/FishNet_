@@ -1,4 +1,5 @@
-using FishNet.Object;
+﻿using FishNet.Object;
+using FishNet.Object.Synchronizing;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.ConstrainedExecution;
@@ -10,11 +11,13 @@ public class Player : NetworkBehaviour
     [Header("Status")]
     [SerializeField] private float MoveSpeedRun = 5f;
     [SerializeField] private float MoveSpeedWalk = 2f;
-    [SerializeField] private float MoveSpeedCurrent = 0f;
-    [SerializeField] private float CheckSpeed;
+    [SerializeField] private float MoveSpeedCurrent = 2f;
+    [SerializeField] private readonly SyncVar<float> CheckSpeed = new SyncVar<float>();
+    [SerializeField] private float JumpForce;
 
     private float Ver;
     private float Hor;
+    private float _lastSentSpeed;
 
     [Header("Camera")]
     [SerializeField] private Vector2 Rotation;
@@ -23,6 +26,7 @@ public class Player : NetworkBehaviour
     [SerializeField] private Transform Camera_3;
     [SerializeField] private Transform Main_Camera;
 
+    public PlayerCanvas playerCanvas;
     private Rigidbody Rig;
     private Animator animator;
     private void Awake()
@@ -31,13 +35,17 @@ public class Player : NetworkBehaviour
         animator = GetComponentInChildren<Animator>();
 
     }
-    private void Start()
+    public override void OnStartClient()
     {
+        if (!IsOwner) return;
         this.MoveSpeedCurrent = this.MoveSpeedWalk;
         this.Camera_1.SetParent(null);
+        this.Main_Camera.gameObject.SetActive(true);
     }
     private void Update()
     {
+        this.animator.SetFloat("Move", this.CheckSpeed.Value);
+
         if (!IsOwner) return;
         this._Input();
         this._Movement();
@@ -48,29 +56,40 @@ public class Player : NetworkBehaviour
     {
         this.Ver = Input.GetAxisRaw("Vertical");
         this.Hor = Input.GetAxisRaw("Horizontal");
+        if (Input.GetKeyDown(KeyCode.Space)) this._Jump();
         if (Input.GetKeyDown(KeyCode.LeftShift)) this._Run(true);
         else if (Input.GetKeyUp(KeyCode.LeftShift)) this._Run(false);
     }
     private void _Movement()
     {
         Vector3 moveDirection = this.Camera_1.forward * this.Ver + this.Camera_1.right * this.Hor;
+        moveDirection.y = 0;
         if (moveDirection.magnitude > 1f)
             moveDirection.Normalize();
 
         this.Rig.AddForce(MoveSpeedCurrent * Time.deltaTime * 10f * moveDirection, ForceMode.Impulse);
         //Limit
-        if (this.CheckSpeed > this.MoveSpeedCurrent)
+        if (this.CheckSpeed.Value > this.MoveSpeedCurrent)
         {
             Vector3 velocity = this.Rig.velocity;
             velocity.y = 0f;
             Vector3 limitSpeed = velocity.normalized * MoveSpeedCurrent;
             this.Rig.velocity = new Vector3(limitSpeed.x, this.Rig.velocity.y, limitSpeed.z);
         }
-        //Rotate
+        // Rotate
         if (Ver != 0 || Hor != 0)
         {
-            transform.forward = moveDirection;
+            Vector3 flatDir = new Vector3(moveDirection.x, 0f, moveDirection.z);
+            if (flatDir.sqrMagnitude > 0.0001f)
+            {
+                transform.forward = flatDir.normalized;
+            }
         }
+    }
+    private void _Jump()
+    {
+        Debug.Log("Jump");
+        this.Rig.AddForce(new Vector3(0f, this.JumpForce, 0f), ForceMode.Impulse);
     }
     private void _Run(bool IsRun)
     {
@@ -87,13 +106,25 @@ public class Player : NetworkBehaviour
     {
         Vector3 velocity = this.Rig.velocity;
         velocity.y = 0f;
-        this.CheckSpeed = velocity.magnitude;
-        this.animator.SetFloat("Move", this.CheckSpeed);
+        float currentSpeed = velocity.magnitude;
+
+        // Chỉ gửi RPC khi tốc độ thay đổi đáng kể để tiết kiệm băng thông
+        if (Mathf.Abs(currentSpeed - _lastSentSpeed) > 0.05f)
+        {
+            _lastSentSpeed = currentSpeed;
+            ServerSetMoveSpeed(currentSpeed);
+        }
     }
+    [ServerRpc]
+    private void ServerSetMoveSpeed(float speed)
+    {
+        this.CheckSpeed.Value = speed;
+    }
+
     private void _CameraCtrl()
     {
         this.Camera_1.position = new Vector3(transform.position.x, transform.position.y + 1f, transform.position.z);
-
+        if (this.playerCanvas.IsSetting_Panel) return;
         Vector2 mouse = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"));
         this.Rotation = new Vector2(mouse.x + this.Rotation.x, mouse.y + this.Rotation.y);
         this.Camera_1.localRotation = Quaternion.Euler(0f, this.Rotation.x, 0f);

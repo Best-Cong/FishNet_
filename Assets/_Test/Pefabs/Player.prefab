@@ -71,6 +71,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 8901238988563952123}
   _networkObjectCache: {fileID: 8901238988563952123}
   MoveSpeed: 5
+  rig: {fileID: 5648537984814982759}
 --- !u!54 &5648537984814982759
 Rigidbody:
   m_ObjectHideFlags: 0
