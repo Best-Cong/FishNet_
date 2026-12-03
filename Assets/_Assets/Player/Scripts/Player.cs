@@ -27,8 +27,9 @@ public class Player : NetworkBehaviour
     [SerializeField] private Transform Main_Camera;
 
     public PlayerCanvas playerCanvas;
+    public PlayerCombat playerCombat;
     private Rigidbody Rig;
-    private Animator animator;
+    public Animator animator;
     private void Awake()
     {
         Rig = GetComponent<Rigidbody>();
@@ -115,6 +116,7 @@ public class Player : NetworkBehaviour
             ServerSetMoveSpeed(currentSpeed);
         }
     }
+    public void PlayAttackAnimation(string triggerName) { animator.SetTrigger(triggerName); }
     [ServerRpc]
     private void ServerSetMoveSpeed(float speed)
     {
@@ -124,7 +126,7 @@ public class Player : NetworkBehaviour
     private void _CameraCtrl()
     {
         this.Camera_1.position = new Vector3(transform.position.x, transform.position.y + 1f, transform.position.z);
-        if (this.playerCanvas.IsSetting_Panel) return;
+        if (this.playerCanvas.BlockOpenPanel) return;
         Vector2 mouse = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"));
         this.Rotation = new Vector2(mouse.x + this.Rotation.x, mouse.y + this.Rotation.y);
         this.Camera_1.localRotation = Quaternion.Euler(0f, this.Rotation.x, 0f);

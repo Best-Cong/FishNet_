@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4164315880388291862}
   - component: {fileID: 1097622872783278891}
   - component: {fileID: 3846572198555790391}
+  - component: {fileID: -5433850091555672663}
   - component: {fileID: 3032785192646749611}
   - component: {fileID: 1916386261116872254}
   - component: {fileID: 3762629367425553185}
@@ -58,13 +59,15 @@ MonoBehaviour:
   MoveSpeedRun: 5
   MoveSpeedWalk: 2
   MoveSpeedCurrent: 0
-  JumpForce: 2
+  JumpForce: 7
   Rotation: {x: 0, y: 0}
   Camera_1: {fileID: 2378630830196394639}
   Camera_2: {fileID: 308993175802758108}
   Camera_3: {fileID: 6100109177499478289}
   Main_Camera: {fileID: 1927535843480909188}
   playerCanvas: {fileID: 3846572198555790391}
+  playerCombat: {fileID: -5433850091555672663}
+  animator: {fileID: 0}
 --- !u!114 &3846572198555790391
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82,8 +85,25 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 3762629367425553185}
   CanvasPlayer: {fileID: 3318899632563524741}
   Setting_Panel: {fileID: 2275892025514589406}
-  IsSetting_Panel: 0
   Inventory_Panel: {fileID: 5697585580781997069}
+  PanelOpened: {fileID: 0}
+  BlockOpenPanel: 0
+  player: {fileID: 1097622872783278891}
+--- !u!114 &-5433850091555672663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093925825732881346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1791073cf421e347a21d668e7911b56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 3762629367425553185}
+  _networkObjectCache: {fileID: 0}
   player: {fileID: 1097622872783278891}
 --- !u!54 &3032785192646749611
 Rigidbody:
@@ -167,7 +187,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584054084440879917
+  _initializedTimestamp: -8584053742398957131
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1

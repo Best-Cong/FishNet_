@@ -7,7 +7,6 @@ public class PlayerCanvas : NetworkBehaviour
 {
     public GameObject CanvasPlayer;
     public GameObject Setting_Panel;
-    public bool IsSetting_Panel;
     public GameObject Inventory_Panel;
 
     public GameObject PanelOpened;
@@ -36,40 +35,23 @@ public class PlayerCanvas : NetworkBehaviour
     }
     private void _Input()
     {
-        if (Input.GetKeyDown(KeyCode.Escape)) this._Setting();
-        if (Input.GetKeyDown(KeyCode.Tab)) this._Inventory();
-    }
-    private void _Setting()
-    {
-        if (!this.Setting_Panel.activeSelf && !this.BlockOpenPanel)
-        {
-            this._OpenPanel(this.Setting_Panel);
-            this.IsSetting_Panel = true;
-        }
-        else
-        {
-            this.IsSetting_Panel = false;
-            this._ClosePanel();
-        }    
-    }
-    private void _Inventory()
-    {
-        if (!this.Inventory_Panel.activeSelf && !this.BlockOpenPanel)
-            _OpenPanel(this.Inventory_Panel);
-        else
-            this._ClosePanel();
+        if (Input.GetKeyDown(KeyCode.Escape)) this._OpenPanel(this.Setting_Panel);
+        if (Input.GetKeyDown(KeyCode.Tab)) this._OpenPanel(this.Inventory_Panel);
     }
     private void _OpenPanel(GameObject PanelOpen)
     {
-        Cursor.lockState = CursorLockMode.None;
-        this.PanelOpened = PanelOpen;
-        PanelOpen.SetActive(true);
-        this.BlockOpenPanel = true;
-    }
-    private void _ClosePanel()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        this.PanelOpened.SetActive(false);
-        this.BlockOpenPanel = false;
+        if (!this.Inventory_Panel.activeSelf && !this.BlockOpenPanel)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            this.PanelOpened = PanelOpen;
+            PanelOpen.SetActive(true);
+            this.BlockOpenPanel = true;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            this.PanelOpened.SetActive(false);
+            this.BlockOpenPanel = false;
+        }
     }
 }
