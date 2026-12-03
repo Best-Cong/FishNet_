@@ -34,7 +34,6 @@ public class Player : NetworkBehaviour
     {
         Rig = GetComponent<Rigidbody>();
         animator = GetComponentInChildren<Animator>();
-
     }
     public override void OnStartClient()
     {
@@ -89,7 +88,6 @@ public class Player : NetworkBehaviour
     }
     private void _Jump()
     {
-        Debug.Log("Jump");
         this.Rig.AddForce(new Vector3(0f, this.JumpForce, 0f), ForceMode.Impulse);
     }
     private void _Run(bool IsRun)
