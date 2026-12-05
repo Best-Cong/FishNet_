@@ -22,7 +22,7 @@ public class PlayerCombat : NetworkBehaviour
     public override void OnStartClient()
     {
         base.OnStartClient();
-        AttackLayer = LayerMask.GetMask("Player");
+        AttackLayer = LayerMask.GetMask("Player", "Enemy");
     }
     private void _Input()
     {
@@ -55,8 +55,8 @@ public class PlayerCombat : NetworkBehaviour
         {
             if (hit.transform.root == transform.root) continue;
 
-            if (hit.TryGetComponent(out PlayerStatus damageable) ||
-                hit.GetComponentInParent<PlayerStatus>() is { } parentDamageable && (damageable = parentDamageable) != null)
+            if (hit.TryGetComponent(out StatusBase damageable) ||
+                hit.GetComponentInParent<StatusBase>() is { } parentDamageable && (damageable = parentDamageable) != null)
             {
                 damageable._TakeDamage(10);
             }

@@ -26,6 +26,7 @@ public class ServerManager : NetworkBehaviour
             {
                 if (Spawners[i] != null)
                 {
+                    Spawners[i].GetComponent<Spawner>()._ReloadEnemy();
                     Destroy(Spawners[i].gameObject);
                 }
             }
