@@ -3,6 +3,7 @@ using FishNet.Object.Synchronizing;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.ConstrainedExecution;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -30,10 +31,21 @@ public class Player : NetworkBehaviour
     public PlayerCombat playerCombat;
     private Rigidbody Rig;
     public Animator animator;
+
+    public NetworkObject serverManager;
     private void Awake()
     {
         Rig = GetComponent<Rigidbody>();
         animator = GetComponentInChildren<Animator>();
+    }
+    public override void OnStartServer()
+    {
+        base.OnStartServer();
+        if (IsServerInitialized)
+        {
+            NetworkObject serverManager = Instantiate(this.serverManager, this.serverManager.transform.position, this.serverManager.transform.rotation);
+            Spawn(serverManager);
+        }
     }
     public override void OnStartClient()
     {

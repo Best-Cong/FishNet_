@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: DefaultPrefabObjects
   m_EditorClassIdentifier: 
   _prefabs:
+  - {fileID: 6079660100096054385, guid: c519cafa514d4f44cad2dc37808aba04, type: 3}
   - {fileID: 4512293259955182956, guid: fe2b65b02f0484b41aa8cfa9fbbb0e1d, type: 3}
-  - {fileID: 3281158539134380977, guid: 90034f2c35596a34297a35d01e391a4a, type: 3}
   - {fileID: 4512293259955182956, guid: 35639798ad77fc145871588b25d66259, type: 3}
+  - {fileID: 7901677637978513054, guid: 42e75bd54d8977d459d574e2324e0f74, type: 3}
+  - {fileID: 6079660100096054385, guid: fc7750ee74b114340a8cac5e03b40fb8, type: 3}
   - {fileID: 4512293259955182956, guid: 0d6d0f48b03b17f49a6340103cd9b9d0, type: 3}
   - {fileID: 3762629367425553185, guid: b1c4d9c742e4f6a44990081712683b64, type: 3}
   - {fileID: 8901238988563952123, guid: 8360efb9f8f5fa84b8d6324d7515064d, type: 3}
@@ -27,4 +29,5 @@ MonoBehaviour:
   - {fileID: 4512293259955182956, guid: 44611030e61220d42ab7c37ba3c0ea92, type: 3}
   - {fileID: 8192566354860284824, guid: 6331b3542e64a564c81bc39cedf70c8d, type: 3}
   - {fileID: 4512293259955182956, guid: f32d4c19de900e64cb73cedcb8ba6f70, type: 3}
+  - {fileID: 2137765278915995611, guid: 566769956cb742849a8c136741e66cd1, type: 3}
   - {fileID: 611616139817875448, guid: bf5f023b4017a5e41a9815ec5745df3d, type: 3}
