@@ -49,7 +49,8 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 6079660100096054385}
   _networkObjectCache: {fileID: 6079660100096054385}
   EnemyPrefabs: {fileID: 7901677637978513054, guid: 42e75bd54d8977d459d574e2324e0f74, type: 3}
-  TimeSpawner: 3
+  TimeSpawner: 2
+  distanceCheckTarget: 50
   enemyConfig:
   - Enemy: {fileID: 0}
     PosSpawn: {x: -4, y: 0, z: 0}
@@ -91,7 +92,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584051333863375049
+  _initializedTimestamp: -8584050256062170816
   _localLevelOfDetailCalculationType: 0
   _useLevelOfDetail: 0
   _useRootLevelOfDetail: 1

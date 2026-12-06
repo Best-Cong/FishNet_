@@ -1,11 +1,38 @@
+using FishNet.Object;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.AI;
 public class EnemyStatus : StatusBase
 {
-    public Spawner spawner;
-    public int EnemyNumber;
+    public LayerMask playerLayer;
+    public LayerMask enemyLayer;
+    public LayerMask wallLayer;
+    public EnemyInformation enemyInformation;
+    public Transform targetPlayer;
+    public float discancePlayer;
+    public Rigidbody rig;
+    public NavMeshAgent navMeshAgent;
+    public bool isAttack;
+    private void Awake()
+    {
+        rig = GetComponent<Rigidbody>();
+        navMeshAgent = GetComponent<NavMeshAgent>();
+    }
+    private void Update()
+    {
+        if (targetPlayer != null) discancePlayer = Vector3.Distance(transform.position, targetPlayer.position);
+    }
+    public override void OnStartServer()
+    {
+        base.OnStartServer();
+        playerLayer = LayerMask.GetMask("Player");
+        enemyLayer = LayerMask.GetMask("Enemy");
+        wallLayer = LayerMask.GetMask("Wall", "Ground");
+        MaxHP.Value = enemyInformation.maxHP;
+        CurrentHP.Value = MaxHP.Value;
+    }
     public override void UpdateCurrentHP(float back, float next, bool isServer)
     {
         base.UpdateCurrentHP(back, next, isServer);
@@ -19,6 +46,6 @@ public class EnemyStatus : StatusBase
     {
         Debug.Log("EnemyDie");
         ServerManager.Despawn(gameObject);
-        spawner._EnemyDie(EnemyNumber);
+        enemyInformation.spawner._EnemyDie(enemyInformation.enemyNumber);
     }
 }

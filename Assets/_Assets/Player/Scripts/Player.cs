@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Runtime.ConstrainedExecution;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
 public class Player : NetworkBehaviour
@@ -33,6 +34,7 @@ public class Player : NetworkBehaviour
     public Animator animator;
 
     public NetworkObject serverManager;
+    private Vector3 moveDirection;
     private void Awake()
     {
         Rig = GetComponent<Rigidbody>();
@@ -57,12 +59,16 @@ public class Player : NetworkBehaviour
     private void Update()
     {
         this.animator.SetFloat("Move", this.CheckSpeed.Value);
-
         if (!IsOwner) return;
         this._Input();
-        this._Movement();
         this._Animation();
         this._CameraCtrl();
+        this._LimitSpeed();
+    }
+    private void FixedUpdate()
+    {
+        if (!IsOwner) return;
+        this._Movement();
     }
     private void _Input()
     {
@@ -74,12 +80,16 @@ public class Player : NetworkBehaviour
     }
     private void _Movement()
     {
-        Vector3 moveDirection = this.Camera_1.forward * this.Ver + this.Camera_1.right * this.Hor;
+        moveDirection = this.Camera_1.forward * this.Ver + this.Camera_1.right * this.Hor;
         moveDirection.y = 0;
         if (moveDirection.magnitude > 1f)
             moveDirection.Normalize();
 
-        this.Rig.AddForce(MoveSpeedCurrent * Time.deltaTime * 10f * moveDirection, ForceMode.Impulse);
+        this.Rig.AddForce(MoveSpeedCurrent * 10f * moveDirection * Time.fixedDeltaTime, ForceMode.Impulse);
+        
+    }
+    private void _LimitSpeed()
+    {
         //Limit
         if (this.CheckSpeed.Value > this.MoveSpeedCurrent)
         {

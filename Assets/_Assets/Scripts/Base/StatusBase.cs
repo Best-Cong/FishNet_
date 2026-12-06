@@ -9,13 +9,10 @@ public class StatusBase : NetworkBehaviour
     public readonly SyncVar<float> CurrentHP = new SyncVar<float>();
     public readonly SyncVar<float> MaxHP = new SyncVar<float>();
     public float currentHP;
-    public float MaxHPStart = 100f;
     public bool IsDie => CurrentHP.Value <= 0;
     public override void OnStartServer()
     {
         base.OnStartServer();
-        this.MaxHP.Value = MaxHPStart;
-        CurrentHP.Value = MaxHP.Value;
     }
     public override void OnStartClient()
     {

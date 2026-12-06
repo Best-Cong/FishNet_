@@ -4,16 +4,11 @@ using UnityEngine;
 using FishNet.Object;
 using System;
 
-[Serializable]
-public struct EnemyConfig
-{
-    public NetworkObject Enemy;
-    public Vector3 PosSpawn;
-}
 public class Spawner : NetworkBehaviour
 {
     public NetworkObject EnemyPrefabs;
     public float TimeSpawner = 100f;
+    public float distanceCheckTarget = 50f;
     public EnemyConfig[] enemyConfig;
     public override void OnStartServer()
     {
@@ -39,17 +34,18 @@ public class Spawner : NetworkBehaviour
                 Vector3 pos = new Vector3(transform.position.x + this.enemyConfig[i].PosSpawn.x, transform.position.y + this.enemyConfig[i].PosSpawn.y, transform.position.z + this.enemyConfig[i].PosSpawn.z);
                 NetworkObject Enemy = Instantiate(this.EnemyPrefabs, pos, transform.rotation);
                 this.enemyConfig[i].Enemy = Enemy;
-                StartCoroutine(SpawnEnemy(Enemy, i));
+                StartCoroutine(SpawnEnemy(Enemy, i, pos));
             }
         }
     }
-    private IEnumerator SpawnEnemy(NetworkObject Enemy, int EnemyNumber)
+    private IEnumerator SpawnEnemy(NetworkObject Enemy, int EnemyNumber, Vector3 pos)
     {
         yield return new WaitForSeconds(this.TimeSpawner);
         Spawn(Enemy);
         EnemyStatus enemyStatus = Enemy.GetComponent<EnemyStatus>();
-        enemyStatus.spawner = this;
-        enemyStatus.EnemyNumber = EnemyNumber;
+        enemyStatus.enemyInformation.spawner = this;
+        enemyStatus.enemyInformation.enemyNumber = EnemyNumber;
+        enemyStatus.enemyInformation.posSpawn = pos;
     }
     public void _DestroyAllEnemy()
     {
